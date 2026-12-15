@@ -1,0 +1,15 @@
+from dotenv import load_dotenv
+from openai import OpenAI 
+
+
+load_dotenv()
+
+client = OpenAI()
+
+result = client.chat.completions.create(
+    model="gpt-4",
+    message=[
+        {"role": " user", "content":" what is 2+2*2"} # zero shot prompting
+    ]
+)
+print(result.choices[0].message.content)
